@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0c0a" />
+  <meta name="description" content="استوديو أسوة — تطبيق عربي يعمل أوفلاين لصناعة فيديوهات 9:16 لـ YouTube Shorts وFacebook Reels بأسلوب سؤال قرآني وتفسير وجذر لغوي." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>استوديو أسوة — سؤال قرآني وتفسير وجذر لغوي (9:16)</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- Arabic & Quranic Diacritics Fonts (cached offline by Service Worker) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-group">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="./icons/icon.svg" alt="" width="38" height="38" />
+      </div>
+      <div class="brand-titles">
+        <h1>استوديو أسوة اللغوي</h1>
+        <span class="brand-subtitle">سؤال قرآني • مصحف • جذر لغوي • تفسير (9:16)</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="offlineStatusPill" class="status-pill" title="حالة الاتصال والعمل أوفلاين">
+        <span class="status-dot"></span>
+        <span id="offlineStatusText">جاهز أوفلاين</span>
+      </span>
+
+      <button id="installPwaBtn" type="button" class="btn btn-sm btn-soft-emerald" hidden>
+        تثبيت التطبيق
+      </button>
+
+      <button id="loadDemoBtn" type="button" class="btn btn-sm btn-soft-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l2.2 5.2L20 10l-4.5 3.6L17 20l-5-3-5 3 1.5-6.4L4 10l5.8-1.8L12 3z" />
+        </svg>
+        تحميل مثال جاهز
+      </button>
+
+      <button id="saveDraftBtn" type="button" class="btn btn-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </svg>
+        حفظ المسودة
+      </button>
+
+      <button id="restoreDraftBtn" type="button" class="btn btn-sm">
+        استرجاع
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <!-- Live 9:16 Preview Stage -->
+    <section class="preview-column" aria-label="معاينة الفيديو الحية">
+      <div id="previewCard" class="preview-card">
+        <div class="preview-toolbar">
+          <div class="preview-meta">
+            <span class="active-scene-badge">
+              <span id="activeSceneDot" class="scene-dot"></span>
+              <span id="activeSceneLabel">السؤال الافتتاحي</span>
+            </span>
+            <span>1080×1920</span>
+          </div>
+
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button id="toggleDrawHighlightBtn" type="button" class="btn btn-sm btn-toggle" hidden title="ارسم مستطيل تظليل أخضر بالسحب على صفحة المصحف">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+              تظليل بالسحب
+            </button>
+
+            <button id="toggleSafeZoneBtn" type="button" class="btn btn-sm btn-toggle is-active" aria-pressed="true" title="إظهار أو إخفاء خطوط منطقة الأمان">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 2" />
+                <rect x="7" y="7" width="10" height="10" rx="1" />
+              </svg>
+              منطقة الأمان
+            </button>
+
+            <button id="expandPreviewBtn" type="button" class="btn btn-sm btn-icon" title="تكبير أو تصغير المعاينة" aria-label="تكبير المعاينة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="drawModeBanner" class="draw-mode-banner">
+          <span>اضغط واسحب فوق الكلمة في المصحف لإضافة تظليل أخضر</span>
+          <button id="exitDrawModeBtn" type="button" class="btn btn-sm" style="min-height:26px;padding:2px 8px;">إنهاء الرسم</button>
+        </div>
+
+        <div class="canvas-frame-wrap">
+          <div class="canvas-aspect">
+            <canvas id="previewCanvas" width="1080" height="1920" aria-label="معاينة الفيديو الرأسي 9:16"></canvas>
+          </div>
+        </div>
+
+        <div class="transport-panel">
+          <div class="timeline-track-wrap">
+            <div id="timelineSegments" class="timeline-segments" aria-hidden="true"></div>
+            <input
+              id="timelineScrubber"
+              class="timeline-scrubber"
+              type="range"
+              min="0"
+              max="30"
+              step="0.05"
+              value="0"
+              aria-label="شريط التمرير الزمني"
+            />
+          </div>
+
+          <div class="transport-row">
+            <div class="transport-buttons">
+              <button id="playPauseBtn" type="button" class="btn btn-primary" aria-label="تشغيل أو إيقاف">
+                <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" hidden>
+                  <rect x="6" y="4" width="4" height="16" />
+                  <rect x="14" y="4" width="4" height="16" />
+                </svg>
+                <span id="playPauseLabel">تشغيل</span>
+              </button>
+
+              <button id="restartBtn" type="button" class="btn btn-icon" title="العودة للبداية" aria-label="العودة للبداية">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="1 4 1 10 7 10" />
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="time-readout" aria-live="off">
+              <strong id="currentTimeText">00:00.0</strong>
+              <span> / </span>
+              <span id="totalDurationText">00:30.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbed Control Panel -->
+    <section class="controls-column" aria-label="لوحة التحكم والإعدادات">
+      <nav class="tabs-bar" role="tablist" aria-label="أقسام التحكم">
+        <button id="tabBtnScenes" class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="scenes">
+          المشاهد
+          <span id="scenesCountBadge" class="tab-badge">4</span>
+        </button>
+        <button id="tabBtnMedia" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="media">
+          الصوت والهوية
+        </button>
+        <button id="tabBtnExport" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="export">
+          الختام والتصدير
+        </button>
+      </nav>
+
+      <!-- TAB 1: SCENES (TIMELINE BLOCKS) -->
+      <div id="tabPanelScenes" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnScenes">
+        <article class="panel-card" style="gap:10px; padding:13px 15px;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" style="font-size:0.96rem;">مشاهد الخط الزمني (Timeline Blocks)</h2>
+              <p class="panel-desc">أضف أو رتّب المشاهد الأربعة واضبط توقيتها بالثانية أو أثناء التشغيل.</p>
+            </div>
+            <button id="autoDistributeBtn" type="button" class="btn btn-sm">توزيع الأوقات تلقائيًا</button>
+          </div>
+
+          <div class="add-scene-bar">
+            <button type="button" class="btn btn-sm btn-soft-gold add-scene-type-btn" data-type="hook">+ سؤال افتتاحي</button>
+            <button type="button" class="btn btn-sm btn-soft-emerald add-scene-type-btn" data-type="mushaf">+ صفحة مصحف</button>
+            <button type="button" class="btn btn-sm btn-soft-gold add-scene-type-btn" data-type="root">+ جذر لغوي وعدّاد</button>
+            <button type="button" class="btn btn-sm add-scene-type-btn" data-type="tafsir">+ بطاقة تفسير</button>
+          </div>
+        </article>
+
+        <div id="scenesList" class="scenes-list"></div>
+      </div>
+
+      <!-- TAB 2: AUDIO & IDENTITY -->
+      <div id="tabPanelMedia" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMedia">
+        <!-- Main Audio -->
+        <article class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+              ملف الصوت الرئيسي
+            </h2>
+            <span class="field-value-chip">بدون موسيقى خلفية</span>
+          </div>
+
+          <p class="panel-desc">ارفع تسجيل الصوت (MP3 / WAV / M4A) ليُحدد تلقائيًا مدة الفيديو الإجمالية ويتزامن مع كل المشاهد والتظليل والعدّاد.</p>
+
+          <div class="upload-box">
+            <div class="upload-info">
+              <span id="mainAudioName" class="upload-name">لم يُرفع ملف صوت بعد (وضع المعاينة التجريبية)</span>
+              <span id="mainAudioMeta" class="upload-meta">المدة الافتراضية: 30.0 ثانية</span>
+            </div>
+            <div class="upload-actions">
+              <label for="mainAudioInput" class="btn btn-sm btn-primary">رفع صوت</label>
+              <button id="removeMainAudioBtn" type="button" class="btn btn-sm btn-danger-ghost" hidden>إزالة</button>
+            </div>
+            <input id="mainAudioInput" class="hidden-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" />
+          </div>
+
+          <div id="manualDurationField" class="field">
+            <label class="field-label" for="fallbackDurationInput">
+              <span>مدة المعاينة بدون صوت (ثانية)</span>
+              <span id="fallbackDurationValue" class="field-value-chip">30 ثانية</span>
+            </label>
+            <input id="fallbackDurationInput" class="range-input" type="range" min="12" max="90" step="1" value="30" />
+          </div>
+        </article>
+
+        <!-- Optional Subtle SFX -->
+        <article class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              مؤثر صوتي بسيط اختياري (SFX)
+            </h2>
+          </div>
+
+          <p class="panel-desc">نقرة خفيفة عند تبدّل المشاهد وظهور التظليل، أو هواء هادئ، أو ملف SFX مرفوع — بدون أي موسيقى نهائيًا.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="sfxModeSelect">نوع المؤثر الصوتي</label>
+              <select id="sfxModeSelect" class="select">
+                <option value="none">بدون مؤثرات صوتية</option>
+                <option value="builtin_click">نقرة خفيفة عند الانتقال والتظليل (مدمج)</option>
+                <option value="builtin_air">هواء هادئ خفيف جدًا (مدمج)</option>
+                <option value="uploaded">ملف SFX مرفوع</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sfxVolumeInput">
+                <span>مستوى الصوت</span>
+                <span id="sfxVolumeValue" class="field-value-chip">30%</span>
+              </label>
+              <input id="sfxVolumeInput" class="range-input" type="range" min="0" max="100" step="1" value="30" />
+            </div>
+          </div>
+
+          <div class="upload-box">
+            <div class="upload-info">
+              <span id="sfxAudioName" class="upload-name">لم يُرفع ملف SFX</span>
+              <span id="sfxAudioMeta" class="upload-meta">MP3 / WAV اختياري</span>
+            </div>
+            <div class="upload-actions">
+              <label for="sfxAudioInput" class="btn btn-sm">رفع SFX</label>
+              <button id="removeSfxBtn" type="button" class="btn btn-sm btn-danger-ghost" hidden>إزالة</button>
+            </div>
+            <input id="sfxAudioInput" class="hidden-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" />
+          </div>
+        </article>
+
+        <!-- Visual Identity -->
+        <article class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              الهوية البصرية لقناة «أسوة»
+            </h2>
+          </div>
+
+          <div class="upload-box">
+            <div class="logo-preview-thumb" id="logoPreviewThumb"></div>
+            <div class="upload-info">
+              <span id="logoFileName" class="upload-name">شعار أسوة الافتراضي</span>
+              <span class="upload-meta">ثابت في الزاوية العلوية اليمنى داخل منطقة الأمان</span>
+            </div>
+            <div class="upload-actions">
+              <label for="logoInput" class="btn btn-sm">رفع PNG</label>
+              <button id="resetLogoBtn" type="button" class="btn btn-sm">افتراضي</button>
+              <button id="removeLogoBtn" type="button" class="btn btn-sm btn-danger-ghost">إخفاء</button>
+            </div>
+            <input id="logoInput" class="hidden-file-input" type="file" accept="image/png,image/webp,image/svg+xml,image/*" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="logoScaleInput">
+                <span>حجم الشعار</span>
+                <span id="logoScaleValue" class="field-value-chip">100%</span>
+              </label>
+              <input id="logoScaleInput" class="range-input" type="range" min="45" max="175" step="5" value="100" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="logoOpacityInput">
+                <span>شفافية الشعار</span>
+                <span id="logoOpacityValue" class="field-value-chip">92%</span>
+              </label>
+              <input id="logoOpacityInput" class="range-input" type="range" min="15" max="100" step="5" value="92" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="fontSelect">الخط العربي للآيات والتفسير (مع دعم كامل للتشكيل)</label>
+            <select id="fontSelect" class="select"></select>
+          </div>
+
+          <div id="fontSampleBox" class="font-sample-box">
+            فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 3: OUTRO & EXPORT -->
+      <div id="tabPanelExport" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnExport">
+        <article class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              شاشة الختام (Outro)
+            </h2>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-label-wrap">
+              <span class="switch-title">تفعيل شاشة الختام مع Fade to Black</span>
+              <span class="switch-sub">تظهر في آخر 3 ثوانٍ مع إظلام تدريجي ناعم</span>
+            </div>
+            <label class="switch">
+              <input id="outroEnabledInput" type="checkbox" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="outroQuestionInput">الجملة الختامية أو السؤال التفاعلي</label>
+            <input id="outroQuestionInput" class="input" type="text" value="أيُّ نعمةٍ تستشعرها اليوم وتشكر الله عليها؟" placeholder="اكتب سؤالًا تفاعليًا للمشاهدين..." />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="outroSubtextInput">سطر ثانوي / اسم القناة</label>
+              <input id="outroSubtextInput" class="input" type="text" value="قناة أسوة" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="outroDurationInput">
+                <span>مدة الختام</span>
+                <span id="outroDurationValue" class="field-value-chip">3.0 ث</span>
+              </label>
+              <input id="outroDurationInput" class="range-input" type="range" min="2" max="5" step="0.5" value="3" />
+            </div>
+          </div>
+        </article>
+
+        <article class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              تصدير الفيديو (30fps — 9:16)
+            </h2>
+            <span id="supportedCodecBadge" class="field-value-chip">WebM / MP4</span>
+          </div>
+
+          <p class="panel-desc">يدمج لوحة الفيديو (بدون خطوط منطقة الأمان) مع الصوت المرفوع محليًا داخل متصفحك عبر <code>MediaRecorder</code>.</p>
+
+          <div class="field">
+            <span class="field-label">دقة التصدير</span>
+            <div class="quality-grid" role="radiogroup" aria-label="دقة التصدير">
+              <button type="button" class="quality-card" data-quality="480p">
+                <span class="quality-title">480p</span>
+                <span class="quality-sub">480×854</span>
+              </button>
+              <button type="button" class="quality-card is-selected" data-quality="720p">
+                <span class="quality-title">720p</span>
+                <span class="quality-sub">720×1280</span>
+              </button>
+              <button type="button" class="quality-card" data-quality="1080p">
+                <span class="quality-title">1080p</span>
+                <span class="quality-sub">1080×1920</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="exportProgressBox" class="export-progress-box" aria-live="polite">
+            <div class="progress-meta-row">
+              <span id="exportStatusLabel">جارٍ التسجيل والتصدير...</span>
+              <strong id="exportPercentText" style="direction:ltr;">0%</strong>
+            </div>
+            <div class="progress-bar-track">
+              <div id="exportProgressFill" class="progress-bar-fill"></div>
+            </div>
+            <div class="progress-meta-row">
+              <span id="exportTimeDetail" style="direction:ltr;">00:00.0 / 00:30.0</span>
+              <button id="cancelExportBtn" type="button" class="btn btn-sm btn-danger-ghost">إلغاء</button>
+            </div>
+          </div>
+
+          <button id="exportVideoBtn" type="button" class="btn btn-gold" style="width:100%; min-height:46px; font-size:0.96rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7" />
+              <rect x="1" y="5" width="15" height="14" rx="2" />
+            </svg>
+            تصدير وتنزيل الفيديو
+          </button>
+
+          <div class="notice-box">
+            <strong>معلومة:</strong> التصدير يتم أوفلاين بالكامل على جهازك. أبقِ التبويب نشطًا حتى اكتمال الشريط وتنزيل ملف الفيديو.
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
